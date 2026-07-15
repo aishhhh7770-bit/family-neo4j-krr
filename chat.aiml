@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<aiml version="1.0">
+
+    <!-- ── WHO IS THE [RELATION] OF [PERSON] ── -->
+    <category>
+        <pattern>WHO IS THE * OF *</pattern>
+        <template>
+            <think>
+                <set name="rel"><star index="1"/></set>
+                <set name="p1"><star index="2"/></set>
+                <set name="p2">unknown</set>
+            </think>
+            The <star index="1"/> of <star index="2"/> is <get name="p2"/>.
+        </template>
+    </category>
+
+    <!-- ── [RELATION] OF [PERSON] (no "who is the") ── -->
+    <category>
+        <pattern>* OF *</pattern>
+        <template>
+            <think>
+                <set name="rel"><star index="1"/></set>
+                <set name="p1"><star index="2"/></set>
+                <set name="p2">unknown</set>
+            </think>
+            The <star index="1"/> of <star index="2"/> is <get name="p2"/>.
+        </template>
+    </category>
+
+    <!-- ── WHAT IS THE [RELATION] OF [PERSON] ── -->
+    <category>
+        <pattern>WHAT IS THE * OF *</pattern>
+        <template>
+            <think>
+                <set name="rel"><star index="1"/></set>
+                <set name="p1"><star index="2"/></set>
+                <set name="p2">unknown</set>
+            </think>
+            The <star index="1"/> of <star index="2"/> is <get name="p2"/>.
+        </template>
+    </category>
+
+    <!-- ── WHO IS [PERSON]'S [RELATION] ── -->
+    <category>
+        <pattern>WHO IS * S *</pattern>
+        <template>
+            <think>
+                <set name="p1"><star index="1"/></set>
+                <set name="rel"><star index="2"/></set>
+                <set name="p2">unknown</set>
+            </think>
+            The <star index="2"/> of <star index="1"/> is <get name="p2"/>.
+        </template>
+    </category>
+
+    <!-- ── GREETINGS ── -->
+    <category>
+        <pattern>HELLO</pattern>
+        <template>Hello! Ask me about family relationships. Try: who is the father of ali</template>
+    </category>
+
+    <category>
+        <pattern>HI</pattern>
+        <template>Hi there! Ask me a family question like: who is the mother of hina</template>
+    </category>
+
+    <category>
+        <pattern>HEY</pattern>
+        <template>Hey! I can answer family relationship questions. Try: grandfather of laiba</template>
+    </category>
+
+    <!-- ── HELP ── -->
+    <category>
+        <pattern>HELP</pattern>
+        <template>
+            You can ask me things like:
+            - who is the father of ali
+            - who is umar
+            - grandfather of laiba
+            - cousin of hina
+            - tell me about akbar
+        </template>
+    </category>
+
+    <category>
+        <pattern>WHAT CAN YOU DO</pattern>
+        <template>I can answer questions about family relationships! Try: who is the father of ali, or: who is umar</template>
+    </category>
+
+    <!-- ── FALLBACK ── -->
+    <category>
+        <pattern>*</pattern>
+        <template>
+            <think>
+                <set name="p1"></set>
+                <set name="rel"></set>
+            </think>
+            I did not understand that. Try: "who is the father of ali" or "grandfather of laiba".
+        </template>
+    </category>
+
+</aiml>

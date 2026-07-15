@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<aiml version="1.0">
+
+    <!-- ── PARENT FACT: "akbar is the parent of haider" ── -->
+    <category>
+        <pattern>* IS THE PARENT OF *</pattern>
+        <template>
+            <think>
+                <set name="facttype">parent</set>
+                <set name="person1"><star index="1"/></set>
+                <set name="person2"><star index="2"/></set>
+            </think>
+            Got it. I will remember that <star index="1"/> is the parent of <star index="2"/>.
+        </template>
+    </category>
+
+    <!-- ── MARRIED FACT: "akbar is married to zainab" ── -->
+    <category>
+        <pattern>* IS MARRIED TO *</pattern>
+        <template>
+            <think>
+                <set name="facttype">married</set>
+                <set name="person1"><star index="1"/></set>
+                <set name="person2"><star index="2"/></set>
+            </think>
+            Got it. I will remember that <star index="1"/> is married to <star index="2"/>.
+        </template>
+    </category>
+
+    <!-- ── SIBLING FACT: "ali is the sibling of hina" ── -->
+    <category>
+        <pattern>* IS THE SIBLING OF *</pattern>
+        <template>
+            <think>
+                <set name="facttype">sibling</set>
+                <set name="person1"><star index="1"/></set>
+                <set name="person2"><star index="2"/></set>
+            </think>
+            Got it. I will remember that <star index="1"/> and <star index="2"/> are siblings.
+        </template>
+    </category>
+
+    <!-- ── MALE FACT: "umar is male" ── -->
+    <category>
+        <pattern>* IS MALE</pattern>
+        <template>
+            <think>
+                <set name="facttype">male</set>
+                <set name="person1"><star index="1"/></set>
+                <set name="person2">none</set>
+            </think>
+            Got it. I will remember that <star index="1"/> is male.
+        </template>
+    </category>
+
+    <!-- ── FEMALE FACT: "laiba is female" ── -->
+    <category>
+        <pattern>* IS FEMALE</pattern>
+        <template>
+            <think>
+                <set name="facttype">female</set>
+                <set name="person1"><star index="1"/></set>
+                <set name="person2">none</set>
+            </think>
+            Got it. I will remember that <star index="1"/> is female.
+        </template>
+    </category>
+
+    <!-- ── DOB FACT: "umar was born in 2024" ── -->
+    <category>
+        <pattern>* WAS BORN IN *</pattern>
+        <template>
+            <think>
+                <set name="facttype">dob</set>
+                <set name="person1"><star index="1"/></set>
+                <set name="person2"><star index="2"/></set>
+            </think>
+            Got it. I will remember that <star index="1"/> was born in <star index="2"/>.
+        </template>
+    </category>
+
+    <category>
+        <pattern>HELLO</pattern>
+        <template>Hi! Tell me a family fact, e.g. "akbar is the parent of haider" or "laiba is female".</template>
+    </category>
+
+</aiml>
