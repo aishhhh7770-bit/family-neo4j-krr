@@ -1,6 +1,6 @@
-# Unit Project 3 — Graph-Based KRR using Neo4j
+ Project 3 — Graph-Based KRR using Neo4j
 
-Family relationships chatbot, migrated from Prolog (Units 1–2) to a Neo4j
+Family relationships chatbot, migrated from Prolog  to a Neo4j
 graph database, with the same AIML conversational layer.
 
 ## Files
@@ -32,16 +32,15 @@ Set your AuraDB credentials one of three ways:
 ## Run
 
 ```bash
-# 1. Verify connectivity
 python test_connection.py "path/to/Neo4j-....txt"
 
-# 2. Load schema + seed data (safe to re-run, wipes and reloads)
+
 python graph_setup.py --creds "path/to/Neo4j-....txt"
 
-# 3. Launch the chatbot
+
 streamlit run app.py
 
-# 4. (Optional bonus) run hybrid Prolog<->Neo4j inference
+
 python hybrid_reasoning.py --creds "path/to/Neo4j-....txt"       # dry run, prints only
 python hybrid_reasoning.py --creds "path/to/Neo4j-....txt" --write  # persists inferred edges
 ```
